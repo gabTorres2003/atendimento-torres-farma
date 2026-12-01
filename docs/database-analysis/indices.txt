@@ -1,0 +1,34 @@
+| tablename               | indexname                                 | indexdef                                                                                                             |
+| ----------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| auditoria_encomendas    | auditoria_encomendas_pkey                 | CREATE UNIQUE INDEX auditoria_encomendas_pkey ON public.auditoria_encomendas USING btree (id)                        |
+| bairros                 | bairros_nome_oficial_key                  | CREATE UNIQUE INDEX bairros_nome_oficial_key ON public.bairros USING btree (nome_oficial)                            |
+| bairros                 | bairros_pkey                              | CREATE UNIQUE INDEX bairros_pkey ON public.bairros USING btree (id)                                                  |
+| bairros                 | idx_bairros_nome                          | CREATE INDEX idx_bairros_nome ON public.bairros USING btree (nome_oficial)                                           |
+| clientes                | clientes_pkey                             | CREATE UNIQUE INDEX clientes_pkey ON public.clientes USING btree (id)                                                |
+| clientes                | idx_clientes_bairro_id                    | CREATE INDEX idx_clientes_bairro_id ON public.clientes USING btree (bairro_id)                                       |
+| clientes                | idx_clientes_nome                         | CREATE INDEX idx_clientes_nome ON public.clientes USING btree (nome)                                                 |
+| encomendas              | encomendas_pkey                           | CREATE UNIQUE INDEX encomendas_pkey ON public.encomendas USING btree (id)                                            |
+| escala_feriados_membros | escala_membros_pkey                       | CREATE UNIQUE INDEX escala_membros_pkey ON public.escala_feriados_membros USING btree (id)                           |
+| escala_feriados_membros | idx_escala_feriados_membros_balconista_id | CREATE INDEX idx_escala_feriados_membros_balconista_id ON public.escala_feriados_membros USING btree (balconista_id) |
+| escala_feriados_membros | idx_escala_feriados_membros_escala_id     | CREATE INDEX idx_escala_feriados_membros_escala_id ON public.escala_feriados_membros USING btree (escala_id)         |
+| escala_feriados_membros | idx_escala_membros_balconista_id          | CREATE INDEX idx_escala_membros_balconista_id ON public.escala_feriados_membros USING btree (balconista_id)          |
+| escala_feriados_membros | idx_escala_membros_escala_id              | CREATE INDEX idx_escala_membros_escala_id ON public.escala_feriados_membros USING btree (escala_id)                  |
+| escalas_feriados        | escalas_feriados_pkey                     | CREATE UNIQUE INDEX escalas_feriados_pkey ON public.escalas_feriados USING btree (id)                                |
+| escalas_feriados        | idx_escalas_feriados_confirmada_em        | CREATE INDEX idx_escalas_feriados_confirmada_em ON public.escalas_feriados USING btree (confirmada_em DESC)          |
+| escalas_feriados        | idx_escalas_feriados_feriado              | CREATE INDEX idx_escalas_feriados_feriado ON public.escalas_feriados USING btree (feriado_id)                        |
+| escalas_feriados        | idx_escalas_feriados_feriado_id           | CREATE INDEX idx_escalas_feriados_feriado_id ON public.escalas_feriados USING btree (feriado_id)                     |
+| escalas_feriados        | idx_escalas_feriados_status               | CREATE INDEX idx_escalas_feriados_status ON public.escalas_feriados USING btree (status)                             |
+| feriados                | feriados_data_nome_unique                 | CREATE UNIQUE INDEX feriados_data_nome_unique ON public.feriados USING btree (data, nome)                            |
+| feriados                | feriados_pkey                             | CREATE UNIQUE INDEX feriados_pkey ON public.feriados USING btree (id)                                                |
+| feriados                | idx_feriados_ativo                        | CREATE INDEX idx_feriados_ativo ON public.feriados USING btree (ativo)                                               |
+| feriados                | idx_feriados_ativo_data                   | CREATE INDEX idx_feriados_ativo_data ON public.feriados USING btree (ativo, data)                                    |
+| feriados                | idx_feriados_data                         | CREATE INDEX idx_feriados_data ON public.feriados USING btree (data)                                                 |
+| medicamentos_diversos   | medicamentos_diversos_pkey                | CREATE UNIQUE INDEX medicamentos_diversos_pkey ON public.medicamentos_diversos USING btree (id)                      |
+| rupturas                | idx_rupturas_canal_procura                | CREATE INDEX idx_rupturas_canal_procura ON public.rupturas USING btree (canal_procura)                               |
+| rupturas                | idx_rupturas_created_at                   | CREATE INDEX idx_rupturas_created_at ON public.rupturas USING btree (created_at DESC)                                |
+| rupturas                | idx_rupturas_ean_dna                      | CREATE INDEX idx_rupturas_ean_dna ON public.rupturas USING btree (ean_dna)                                           |
+| rupturas                | idx_rupturas_nome_produto                 | CREATE INDEX idx_rupturas_nome_produto ON public.rupturas USING btree (nome_produto)                                 |
+| rupturas                | rupturas_pkey                             | CREATE UNIQUE INDEX rupturas_pkey ON public.rupturas USING btree (id)                                                |
+| urgencias               | urgencias_nome_produto_idx                | CREATE INDEX urgencias_nome_produto_idx ON public.urgencias USING btree (nome_produto)                               |
+| urgencias               | urgencias_pkey                            | CREATE UNIQUE INDEX urgencias_pkey ON public.urgencias USING btree (id)                                              |
+| users                   | users_pkey                                | CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)                                                      |
