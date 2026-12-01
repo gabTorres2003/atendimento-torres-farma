@@ -83,6 +83,7 @@ export const RupturasRepository = {
       nome_cliente: String(payload.nome_cliente || '').trim(),
       quantidade_solicitada: quantidade,
       telefone_cliente: payload.telefone_cliente ? String(payload.telefone_cliente).trim() : null,
+      grupo: payload.grupo ? String(payload.grupo).trim() : null,
       usuario_registro: payload.usuario_registro || 'Balcão',
       created_at: new Date().toISOString(),
     };

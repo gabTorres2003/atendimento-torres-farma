@@ -23,13 +23,16 @@ import './FaltasRupturasPage.css';
 
 const canaisDisponiveis = ['BALCÃO', 'WHATSAPP', 'TELEFONE', 'OUTROS'];
 
+const GRUPOS = ['Genérico', 'Similar', 'Ético', 'Perfumaria', 'Oficinal'];
+
 const valoresIniciais = {
   nome_produto: '',
   ean_dna: '',
   canal_procura: 'BALCÃO',
   nome_cliente: '',
   quantidade_solicitada: '1',
-  telefone_cliente: ''
+  telefone_cliente: '',
+  grupo: ''
 };
 
 const formatarData = (valor) => {
@@ -139,6 +142,11 @@ export default function FaltasRupturasPage() {
       return;
     }
 
+    if (!data.grupo) {
+      setFormError('O grupo do produto é obrigatório.');
+      return;
+    }
+
     const payload = {
       nome_produto: nomeProduto,
       ean_dna: data.ean_dna ? String(data.ean_dna).trim().toUpperCase() : null,
@@ -146,6 +154,7 @@ export default function FaltasRupturasPage() {
       nome_cliente: String(data.nome_cliente || '').trim(),
       quantidade_solicitada: quantidade,
       telefone_cliente: data.telefone_cliente ? String(data.telefone_cliente).trim() : null,
+      grupo: data.grupo || null,
       usuario_registro: user?.nome || 'Balcão'
     };
 
@@ -347,6 +356,27 @@ export default function FaltasRupturasPage() {
                 )}
               </div>
 
+              <div className="faltas-form__field">
+                <label htmlFor="ruptura_grupo" className="product-field__label">
+                  Grupo *
+                </label>
+                <select
+                  id="ruptura_grupo"
+                  {...rupturaForm.register('grupo', { required: 'Selecione o grupo do produto.' })}
+                  className={`product-field__input${rupturaForm.formState.errors.grupo ? ' has-error' : ''}`}
+                >
+                  <option value="">Selecione o grupo</option>
+                  {GRUPOS.map((grupo) => (
+                    <option key={grupo} value={grupo}>{grupo}</option>
+                  ))}
+                </select>
+                {rupturaForm.formState.errors.grupo && (
+                  <span className="product-field__error">
+                    {rupturaForm.formState.errors.grupo.message}
+                  </span>
+                )}
+              </div>
+
               <FormInput
                 label="Nome do cliente *"
                 id="ruptura_nome_cliente"
@@ -427,6 +457,7 @@ export default function FaltasRupturasPage() {
                         <span>{formatarData(item.created_at)}</span>
                         <span>{item.canal_procura}</span>
                         <span>Qtd. {item.quantidade_solicitada}</span>
+                        {item.grupo && <span>Grupo: {item.grupo}</span>}
                         <span>{item.usuario_registro || 'Balcão'}</span>
                       </div>
 
